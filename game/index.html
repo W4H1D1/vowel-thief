@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vowel Thief — The Midnight Letter Heist</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="stage">
+
+  <!-- ======= START SCREEN ======= -->
+  <section id="screen-start" class="screen">
+    <div class="masthead">
+      <svg class="mask" viewBox="0 0 120 60" aria-hidden="true">
+        <path d="M6 22 Q60 -6 114 22 Q108 44 88 46 Q74 47 66 38 Q60 31 54 38 Q46 47 32 46 Q12 44 6 22 Z" fill="#0b0f1a"/>
+        <ellipse cx="38" cy="26" rx="11" ry="6" fill="#f5eeda"/>
+        <ellipse cx="82" cy="26" rx="11" ry="6" fill="#f5eeda"/>
+        <circle cx="38" cy="26" r="3" fill="#101828"/>
+        <circle cx="82" cy="26" r="3" fill="#101828"/>
+      </svg>
+      <h1>VOWEL&nbsp;THIEF</h1>
+      <p class="tagline">The Midnight Letter Heist</p>
+      <p class="premise">A thief broke into the word vault and stole <strong>every vowel</strong>.
+      Put them back before the vault timer runs out — and watch out:
+      from round 7, the thief starts stealing consonants too.</p>
+    </div>
+
+    <div class="howto">
+      <h2>How to play</h2>
+      <ol>
+        <li>Each round shows a word with its vowels stolen: <span class="demo-word">B<span class="demo-slot"></span>N<span class="demo-slot"></span>N<span class="demo-slot"></span></span></li>
+        <li>Click a vowel button — or press <kbd>A</kbd> <kbd>E</kbd> <kbd>I</kbd> <kbd>O</kbd> <kbd>U</kbd> — to drop it into the glowing slot. <kbd>Backspace</kbd> takes it back.</li>
+        <li>A slot turns <span class="good">green</span> when its vowel is right and <span class="bad">amber</span> when it is wrong. A wrong vowel costs 1 second.</li>
+        <li>Fill every slot green to crack the round: <strong>+4 seconds</strong> back on the vault timer. Clean rounds build a streak multiplier.</li>
+        <li>Stuck? The <strong>Clue</strong> button whispers a hint for 3 seconds. Crack all 10 rounds to close the case.</li>
+      </ol>
+      <p class="controls-line">Controls: mouse or keyboard · <kbd>Esc</kbd> pauses · <kbd>M</kbd> mutes</p>
+    </div>
+
+    <button id="btn-start" class="big-button" type="button">Start the heist</button>
+    <p class="fineprint">10 rounds · 75 seconds on the vault timer · no two heists alike</p>
+  </section>
+
+  <!-- ======= GAME SCREEN ======= -->
+  <section id="screen-game" class="screen hidden">
+    <header id="hud">
+      <div class="hud-cell">
+        <span class="hud-label">Vault timer</span>
+        <span id="hud-timer" class="hud-value">75</span>
+      </div>
+      <div class="hud-cell">
+        <span class="hud-label">Round</span>
+        <span id="hud-round" class="hud-value">1 / 10</span>
+      </div>
+      <div class="hud-cell">
+        <span class="hud-label">Score</span>
+        <span id="hud-score" class="hud-value">0</span>
+      </div>
+      <div class="hud-cell">
+        <span class="hud-label">Streak</span>
+        <span id="hud-streak" class="hud-value">×1</span>
+      </div>
+      <div class="hud-actions">
+        <button id="btn-clue" type="button">Clue · 3s</button>
+        <button id="btn-pause" type="button">Pause</button>
+        <button id="btn-mute" type="button">Sound: on</button>
+      </div>
+    </header>
+
+    <div id="timer-bar"><div id="timer-fill"></div></div>
+    <p id="round-banner" class="banner"></p>
+
+    <div id="word-board" aria-live="polite"></div>
+    <p id="clue-line" class="clue hidden"></p>
+    <p id="feedback-line" class="feedback"></p>
+
+    <div id="letter-bank"></div>
+    <p class="controls-line" id="bank-hint">Press <kbd>A</kbd> <kbd>E</kbd> <kbd>I</kbd> <kbd>O</kbd> <kbd>U</kbd> or click a vowel · <kbd>Backspace</kbd> undo · click a filled slot to clear it</p>
+  </section>
+
+  <!-- ======= PAUSE OVERLAY ======= -->
+  <section id="screen-pause" class="screen hidden overlay">
+    <h2>Paused</h2>
+    <p>The thief is holding his breath…</p>
+    <button id="btn-resume" class="big-button" type="button">Resume</button>
+    <button id="btn-quit" class="ghost-button" type="button">Abandon the heist</button>
+  </section>
+
+  <!-- ======= END SCREEN ======= -->
+  <section id="screen-end" class="screen hidden">
+    <p class="tagline" id="end-kicker">Case closed</p>
+    <h2 id="end-title">The vowels are safe</h2>
+    <div id="end-grade" class="grade">S</div>
+    <p id="end-verdict" class="premise"></p>
+    <dl id="end-stats" class="stats">
+      <div><dt>Final score</dt><dd id="stat-score">0</dd></div>
+      <div><dt>Rounds cracked</dt><dd id="stat-rounds">0 / 10</dd></div>
+      <div><dt>Letter accuracy</dt><dd id="stat-accuracy">0%</dd></div>
+      <div><dt>Best streak</dt><dd id="stat-streak">×1</dd></div>
+      <div><dt>Time left</dt><dd id="stat-time">0s</dd></div>
+    </dl>
+    <div id="end-words" class="recovered"></div>
+    <button id="btn-again" class="big-button" type="button">Pull another heist</button>
+  </section>
+
+</main>
+<script src="words.js"></script>
+<script src="audio.js"></script>
+<script src="render.js"></script>
+<script src="game.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
